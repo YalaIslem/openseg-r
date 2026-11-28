@@ -5,6 +5,9 @@ Modes :
   oracle : SAM 2 reçoit les boîtes englobantes des masques de référence
            (borne haute de SAM 2 seul, indépendante du détecteur)
 
+Textes : par défaut ceux de configs/categories.json. Avec --prompts-file et
+--prompt-set, les textes d'un jeu nommé remplacent ceux des groupes listés.
+
 Une paire qui plante est consignée dans <out>.errors.json et exclue du CSV
 (ce n'est PAS un IoU de 0). Une paire sans aucune prédiction compte pour 0.
 """
@@ -26,6 +29,7 @@ FIELDS = [
     "subset", "mode", "group", "image_id", "file_name", "prompt",
     "box_threshold", "text_threshold", "n_gt", "n_pred", "tp", "fp", "fn",
     "union_iou", "mean_matched_iou", "matched_ious", "max_score", "t_det", "t_sam",
+    "labels",
 ]
 
 
@@ -84,6 +88,8 @@ def main() -> None:
     ap.add_argument("--text-threshold", type=float, default=0.3)
     ap.add_argument("--detector", default="IDEA-Research/grounding-dino-tiny")
     ap.add_argument("--sam", default="facebook/sam2.1-hiera-small")
+    ap.add_argument("--prompts-file", default=None, help="JSON : {jeu: {groupe: texte}}")
+    ap.add_argument("--prompt-set", default=None, help="nom du jeu de textes dans --prompts-file")
     ap.add_argument("--limit", type=int, default=0, help="n paires espacées (test rapide)")
     ap.add_argument("--out", required=True, help="fichier CSV de sortie")
     ap.add_argument("--final", action="store_true", help="obligatoire pour --subset test")
@@ -96,6 +102,17 @@ def main() -> None:
         return
     if args.subset == "test" and not args.final:
         sys.exit("Le test n'est lancé qu'une fois, configuration figée : ajoute --final.")
+    if bool(args.prompts_file) != bool(args.prompt_set):
+        sys.exit("--prompts-file et --prompt-set vont ensemble.")
+    if args.prompts_file and args.mode == "oracle":
+        sys.exit("Les textes ne servent à rien en mode oracle.")
+
+    prompts = {}
+    if args.prompts_file:
+        all_sets = json.loads(Path(args.prompts_file).read_text(encoding="utf-8"))
+        if args.prompt_set not in all_sets:
+            sys.exit(f"Jeu de textes introuvable : {args.prompt_set!r} (disponibles : {list(all_sets)})")
+        prompts = all_sets[args.prompt_set]
 
     import torch  # importés ici pour que --summarize-only reste léger
     from openseg.data import TacoSubset
@@ -105,13 +122,18 @@ def main() -> None:
     cfg = {"subset": args.subset, "mode": args.mode, "detector": args.detector, "sam": args.sam}
     if args.mode == "full":
         cfg.update(box_threshold=args.box_threshold, text_threshold=args.text_threshold)
+        if prompts:
+            cfg.update(prompt_set=args.prompt_set, prompts=prompts)
     out.parent.mkdir(parents=True, exist_ok=True)
     cfg_path = out.with_suffix(".config.json")
     if cfg_path.exists() and json.loads(cfg_path.read_text()) != cfg:
         sys.exit(f"Configuration différente de celle de {out.name} : utilise un autre --out.")
-    cfg_path.write_text(json.dumps(cfg, indent=1))
+    cfg_path.write_text(json.dumps(cfg, indent=1, ensure_ascii=False))
 
     ds = TacoSubset(args.root, args.split, args.categories, args.subset)
+    unknown = set(prompts) - set(ds.prompts)
+    if unknown:
+        sys.exit(f"Groupes inconnus dans le jeu de textes : {sorted(unknown)}")
     idx = list(range(len(ds)))
     if args.limit:
         step = max(1, len(ds) // args.limit)
@@ -142,14 +164,15 @@ def main() -> None:
             try:
                 s = ds[i]
                 image, gt = s["image"], s["gt_masks"]
+                prompt = prompts.get(s["group"], s["prompt"])
 
                 t0 = time.perf_counter()
                 if args.mode == "full":
-                    boxes, scores, _ = seg.detect(image, s["prompt"],
-                                                  args.box_threshold, args.text_threshold)
+                    boxes, scores, labels = seg.detect(image, prompt,
+                                                       args.box_threshold, args.text_threshold)
                     max_score = f"{float(scores.max()):.4f}" if len(scores) else ""
                 else:
-                    boxes, max_score = boxes_from_masks(gt), ""
+                    boxes, max_score, labels = boxes_from_masks(gt), "", []
                 sync()
                 t1 = time.perf_counter()
                 masks = seg.segment_boxes(image, boxes)
@@ -163,7 +186,7 @@ def main() -> None:
                 matched = res["matched_ious"]
                 w.writerow({
                     "subset": args.subset, "mode": args.mode, "group": s["group"],
-                    "image_id": s["image_id"], "file_name": s["file_name"], "prompt": s["prompt"],
+                    "image_id": s["image_id"], "file_name": s["file_name"], "prompt": prompt,
                     "box_threshold": args.box_threshold if args.mode == "full" else "",
                     "text_threshold": args.text_threshold if args.mode == "full" else "",
                     "n_gt": res["n_gt"], "n_pred": res["n_pred"],
@@ -174,6 +197,7 @@ def main() -> None:
                     "max_score": max_score,
                     "t_det": f"{t1 - t0:.3f}" if args.mode == "full" else "",
                     "t_sam": f"{t2 - t1:.3f}",
+                    "labels": json.dumps(sorted(set(labels)), ensure_ascii=False),
                 })
                 fh.flush()
             except Exception as e:  # noqa: BLE001

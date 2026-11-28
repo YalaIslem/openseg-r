@@ -47,6 +47,7 @@ l'incertitude.
 - **Pipeline complet** : Grounding DINO + SAM 2.
 - **Oracle** : SAM 2 reçoit les boîtes de référence de TACO. Cela mesure la limite de
   SAM 2 seul. L'écart entre l'oracle et le pipeline complet mesure ce que perd le détecteur.
+Les boîtes fournies à SAM 2 sont les boîtes englobantes des masques de référence (extension en pixels de chaque masque).
 
 ## 5. Discipline expérimentale
 

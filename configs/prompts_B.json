@@ -1,0 +1,10 @@
+{
+  "T1": {"bottle": "bottle", "can": "can", "bag": "bag", "cigarette": "cigarette"},
+  "T2": {"bottle": "plastic bottle", "can": "soda can", "bag": "plastic bag", "cigarette": "cigarette butt"},
+  "T3": {
+    "bottle": "a bottle lying on the ground",
+    "can": "a can lying on the ground",
+    "bag": "a bag lying on the ground",
+    "cigarette": "a cigarette lying on the ground"
+  }
+}
