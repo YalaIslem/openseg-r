@@ -53,3 +53,26 @@ masque donc des effets contraires.
 
 **Décision.** Seuil par défaut 0,3. Candidat par groupe : `can` à 0,2. La configuration
 finale sera figée dans ce fichier avant le lancement du test.
+
+
+## Expérience B : formulation du texte (pré-enregistrée avant exécution)
+
+**Question.** Le texte de la requête change-t-il l'IoU union, et l'effet dépend-il du seuil ?
+
+**Réglages.** Dev uniquement ; Grounding DINO tiny + SAM 2.1 small ; `text_threshold` = 0,3 ;
+seuils de boîte 0,2 et 0,3 ; trois jeux de textes (`configs/prompts_B.json`) :
+T1 mot seul, T2 mot qualifié, T3 mot en contexte (« a ... lying on the ground »).
+La base correspond à T1 pour bottle et can, à T2 pour bag et cigarette : ces cellules
+doivent reproduire les résultats de la base (contrôle de reproductibilité).
+
+**Hypothèses.**
+- H5 : bottle, « plastic bottle » ne s'améliore pas (24 % de bouteilles en verre dans la référence).
+- H6 : cigarette, aucune formulation ne dépasse 0,15 d'IoU union (le blocage est la taille de l'objet).
+- H7 : can, « soda can » donne de meilleurs scores que « can » ; l'écart entre 0,2 et 0,3 diminue.
+  Réserve : 34 boîtes de conserve sur 263 annotations du groupe.
+- H8 : T3 n'améliore aucun groupe ; le mot « ground » peut produire des boîtes sur le sol.
+
+**Règles de décision.** Comparaison appariée de T2 et T3 à T1 à chaque seuil (IC 95 % bootstrap).
+Un effet n'est retenu que si l'intervalle exclut 0 aux deux seuils avec le même signe
+(environ 35 intervalles calculés : un résultat isolé peut être du hasard).
+La formulation d'un groupe ne change que si cette règle est remplie.
