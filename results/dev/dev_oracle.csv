@@ -1,0 +1,81 @@
+subset,mode,group,image_id,file_name,prompt,box_threshold,text_threshold,n_gt,n_pred,tp,fp,fn,union_iou,mean_matched_iou,matched_ious,max_score,t_det,t_sam
+dev,oracle,bag,104,batch_10/000003.jpg,plastic bag,,,1,1,1,0,0,0.923856,0.923856,[0.9239],,,0.873
+dev,oracle,bag,105,batch_10/000004.jpg,plastic bag,,,1,1,1,0,0,0.941520,0.941520,[0.9415],,,0.260
+dev,oracle,bag,110,batch_10/000009.jpg,plastic bag,,,1,1,1,0,0,0.855497,0.855497,[0.8555],,,0.234
+dev,oracle,bag,245,batch_11/000044.jpg,plastic bag,,,1,1,1,0,0,0.854384,0.854384,[0.8544],,,0.340
+dev,oracle,bag,332,batch_12/000031.jpg,plastic bag,,,1,1,1,0,0,0.965357,0.965357,[0.9654],,,0.391
+dev,oracle,bag,340,batch_12/000039.jpg,plastic bag,,,1,1,1,0,0,0.979463,0.979463,[0.9795],,,0.383
+dev,oracle,bag,370,batch_12/000069.jpg,plastic bag,,,1,1,1,0,0,0.990254,0.990254,[0.9903],,,0.269
+dev,oracle,bag,481,batch_13/000080.jpg,plastic bag,,,1,1,1,0,0,0.936820,0.936820,[0.9368],,,0.398
+dev,oracle,bag,674,batch_15/000073.jpg,plastic bag,,,2,2,1,1,1,0.324037,0.852748,[0.8527],,,0.242
+dev,oracle,bag,689,batch_2/000005.JPG,plastic bag,,,1,1,1,0,0,0.745849,0.745849,[0.7458],,,0.309
+dev,oracle,bag,838,batch_3/IMG_4913.JPG,plastic bag,,,1,1,1,0,0,0.975151,0.975151,[0.9752],,,0.297
+dev,oracle,bag,1202,batch_7/000035.JPG,plastic bag,,,1,1,1,0,0,0.954733,0.954733,[0.9547],,,0.307
+dev,oracle,bag,1203,batch_7/000036.JPG,plastic bag,,,2,2,2,0,0,0.920871,0.918960,"[0.9755, 0.8625]",,,0.380
+dev,oracle,bag,1213,batch_7/000049.JPG,plastic bag,,,1,1,1,0,0,0.963767,0.963767,[0.9638],,,0.249
+dev,oracle,bag,1215,batch_7/000051.JPG,plastic bag,,,2,2,2,0,0,0.928595,0.937746,"[0.9831, 0.8924]",,,0.310
+dev,oracle,bag,1227,batch_7/000065.JPG,plastic bag,,,1,1,1,0,0,0.938813,0.938813,[0.9388],,,0.248
+dev,oracle,bag,1290,batch_7/000133.JPG,plastic bag,,,1,1,1,0,0,0.943114,0.943114,[0.9431],,,0.244
+dev,oracle,bag,1353,batch_8/000053.jpg,plastic bag,,,1,1,1,0,0,0.970473,0.970473,[0.9705],,,0.243
+dev,oracle,bag,1355,batch_8/000055.jpg,plastic bag,,,3,3,3,0,0,0.905587,0.892355,"[0.949, 0.9149, 0.8132]",,,0.190
+dev,oracle,bag,1471,batch_9/000071.jpg,plastic bag,,,1,1,1,0,0,0.878797,0.878797,[0.8788],,,0.240
+dev,oracle,bottle,76,batch_1/000098.JPG,bottle,,,1,1,1,0,0,0.953539,0.953539,[0.9535],,,0.246
+dev,oracle,bottle,115,batch_10/000014.jpg,bottle,,,1,1,1,0,0,0.885255,0.885255,[0.8853],,,0.212
+dev,oracle,bottle,130,batch_10/000029.jpg,bottle,,,1,1,1,0,0,0.860386,0.860386,[0.8604],,,0.240
+dev,oracle,bottle,148,batch_10/000047.jpg,bottle,,,1,1,1,0,0,0.940968,0.940968,[0.941],,,0.241
+dev,oracle,bottle,299,batch_11/000098.jpg,bottle,,,1,1,1,0,0,0.890088,0.890088,[0.8901],,,0.364
+dev,oracle,bottle,526,batch_14/000025.jpg,bottle,,,1,1,1,0,0,0.955832,0.955832,[0.9558],,,0.297
+dev,oracle,bottle,597,batch_14/000096.jpg,bottle,,,1,1,1,0,0,0.881835,0.881835,[0.8818],,,0.291
+dev,oracle,bottle,663,batch_15/000062.jpg,bottle,,,1,1,1,0,0,0.964570,0.964570,[0.9646],,,0.196
+dev,oracle,bottle,782,batch_3/IMG_4992.JPG,bottle,,,1,1,1,0,0,0.972472,0.972472,[0.9725],,,0.249
+dev,oracle,bottle,1000,batch_5/000101.JPG,bottle,,,1,1,1,0,0,0.946336,0.946336,[0.9463],,,0.254
+dev,oracle,bottle,1107,batch_6/000072.JPG,bottle,,,8,8,8,0,0,0.833916,0.843273,"[0.896, 0.8144, 0.8657, 0.8335, 0.8774, 0.8425, 0.8749, 0.7417]",,,0.862
+dev,oracle,bottle,1120,batch_6/000058.JPG,bottle,,,2,2,2,0,0,0.978519,0.978456,"[0.9791, 0.9778]",,,0.409
+dev,oracle,bottle,1131,batch_6/000047.JPG,bottle,,,1,1,1,0,0,0.938751,0.938751,[0.9388],,,0.303
+dev,oracle,bottle,1160,batch_6/000015.JPG,bottle,,,2,2,2,0,0,0.944483,0.944551,"[0.9475, 0.9416]",,,0.290
+dev,oracle,bottle,1277,batch_7/000119.JPG,bottle,,,1,1,1,0,0,0.856695,0.856695,[0.8567],,,0.246
+dev,oracle,bottle,1313,batch_8/000013.jpg,bottle,,,1,1,1,0,0,0.963016,0.963016,[0.963],,,0.249
+dev,oracle,bottle,1337,batch_8/000037.jpg,bottle,,,1,1,1,0,0,0.916889,0.916889,[0.9169],,,0.249
+dev,oracle,bottle,1405,batch_9/000005.jpg,bottle,,,1,1,1,0,0,0.809608,0.809608,[0.8096],,,0.249
+dev,oracle,bottle,1497,batch_9/000097.jpg,bottle,,,2,2,2,0,0,0.967932,0.968471,"[0.9631, 0.9738]",,,0.298
+dev,oracle,bottle,1499,batch_9/000099.jpg,bottle,,,1,1,1,0,0,0.751805,0.751805,[0.7518],,,0.241
+dev,oracle,can,46,batch_1/000038.jpg,can,,,3,3,3,0,0,0.975184,0.975422,"[0.973, 0.9774, 0.9759]",,,0.223
+dev,oracle,can,55,batch_1/000073.JPG,can,,,1,1,1,0,0,0.988073,0.988073,[0.9881],,,0.252
+dev,oracle,can,75,batch_1/000062.JPG,can,,,2,2,2,0,0,0.934227,0.934426,"[0.9357, 0.9331]",,,0.313
+dev,oracle,can,96,batch_1/000004.jpg,can,,,1,1,1,0,0,0.970928,0.970928,[0.9709],,,0.174
+dev,oracle,can,135,batch_10/000034.jpg,can,,,1,1,1,0,0,0.934586,0.934586,[0.9346],,,0.245
+dev,oracle,can,455,batch_13/000054.jpg,can,,,15,15,15,0,0,0.938168,0.927966,"[0.8539, 0.9155, 0.9122, 0.9027, 0.9316, 0.9422, 0.9414, 0.9463, 0.9479, 0.9136, 0.9201, 0.9635, 0.9353, 0.9322, 0.9611]",,,1.396
+dev,oracle,can,570,batch_14/000069.jpg,can,,,1,1,1,0,0,0.930723,0.930723,[0.9307],,,0.455
+dev,oracle,can,691,batch_2/000007.JPG,can,,,1,1,1,0,0,0.974683,0.974683,[0.9747],,,0.256
+dev,oracle,can,708,batch_2/000026.JPG,can,,,1,1,1,0,0,0.944842,0.944842,[0.9448],,,0.248
+dev,oracle,can,713,batch_2/000033.JPG,can,,,1,1,1,0,0,0.896192,0.896192,[0.8962],,,0.247
+dev,oracle,can,722,batch_2/000042.JPG,can,,,1,1,1,0,0,0.976092,0.976092,[0.9761],,,0.259
+dev,oracle,can,727,batch_2/000048.JPG,can,,,1,1,1,0,0,0.976161,0.976161,[0.9762],,,0.257
+dev,oracle,can,1028,batch_5/000011.JPG,can,,,1,1,1,0,0,0.930567,0.930567,[0.9306],,,0.258
+dev,oracle,can,1098,batch_6/000082.JPG,can,,,1,1,1,0,0,0.865549,0.865549,[0.8655],,,0.273
+dev,oracle,can,1152,batch_6/000024.JPG,can,,,1,1,1,0,0,0.938769,0.938769,[0.9388],,,0.214
+dev,oracle,can,1276,batch_7/000118.JPG,can,,,1,1,1,0,0,0.956845,0.956845,[0.9568],,,0.247
+dev,oracle,can,1308,batch_8/000008.jpg,can,,,1,1,1,0,0,0.964734,0.964734,[0.9647],,,0.303
+dev,oracle,can,1309,batch_8/000009.jpg,can,,,1,1,1,0,0,0.973668,0.973668,[0.9737],,,0.300
+dev,oracle,can,1314,batch_8/000014.jpg,can,,,12,12,12,0,0,0.938155,0.936311,"[0.9697, 0.9375, 0.8868, 0.926, 0.9714, 0.9194, 0.9534, 0.9399, 0.9454, 0.9175, 0.9391, 0.9296]",,,1.196
+dev,oracle,can,1329,batch_8/000029.jpg,can,,,1,1,1,0,0,0.941409,0.941409,[0.9414],,,0.341
+dev,oracle,cigarette,57,batch_1/000076.JPG,cigarette butt,,,6,6,6,0,0,0.747882,0.731745,"[0.7231, 0.735, 0.8471, 0.5612, 0.6908, 0.8333]",,,0.486
+dev,oracle,cigarette,155,batch_10/000054.jpg,cigarette butt,,,1,1,1,0,0,0.604712,0.604712,[0.6047],,,0.241
+dev,oracle,cigarette,188,batch_10/000087.jpg,cigarette butt,,,2,2,2,0,0,0.605469,0.605257,"[0.5979, 0.6127]",,,0.268
+dev,oracle,cigarette,347,batch_12/000046.jpg,cigarette butt,,,3,3,3,0,0,0.627053,0.627184,"[0.5482, 0.6472, 0.6861]",,,0.511
+dev,oracle,cigarette,504,batch_14/000003.jpg,cigarette butt,,,1,1,1,0,0,0.969436,0.969436,[0.9694],,,0.300
+dev,oracle,cigarette,618,batch_15/000017.jpg,cigarette butt,,,1,1,0,1,1,0.495514,,[],,,0.272
+dev,oracle,cigarette,625,batch_15/000024.jpg,cigarette butt,,,6,6,6,0,0,0.699383,0.699163,"[0.7359, 0.7925, 0.7018, 0.6624, 0.6365, 0.6659]",,,0.269
+dev,oracle,cigarette,718,batch_2/000038.JPG,cigarette butt,,,2,2,2,0,0,0.556999,0.549354,"[0.5907, 0.508]",,,0.310
+dev,oracle,cigarette,728,batch_2/000050.JPG,cigarette butt,,,4,4,4,0,0,0.659969,0.658138,"[0.6469, 0.6316, 0.7233, 0.6307]",,,0.419
+dev,oracle,cigarette,758,batch_2/000082.JPG,cigarette butt,,,2,2,2,0,0,0.609929,0.609190,"[0.5771, 0.6412]",,,0.403
+dev,oracle,cigarette,964,batch_5/000071.JPG,cigarette butt,,,1,1,1,0,0,0.582656,0.582656,[0.5827],,,0.326
+dev,oracle,cigarette,1027,batch_5/000010.JPG,cigarette butt,,,1,1,1,0,0,0.731164,0.731164,[0.7312],,,0.302
+dev,oracle,cigarette,1045,batch_5/000028.JPG,cigarette butt,,,2,2,2,0,0,0.601405,0.601856,"[0.6031, 0.6006]",,,0.392
+dev,oracle,cigarette,1241,batch_7/000080.JPG,cigarette butt,,,1,1,1,0,0,0.659624,0.659624,[0.6596],,,0.306
+dev,oracle,cigarette,1281,batch_7/000123.JPG,cigarette butt,,,1,1,1,0,0,0.774834,0.774834,[0.7748],,,0.248
+dev,oracle,cigarette,1319,batch_8/000019.jpg,cigarette butt,,,2,2,2,0,0,0.805503,0.804717,"[0.8365, 0.7729]",,,0.276
+dev,oracle,cigarette,1325,batch_8/000025.jpg,cigarette butt,,,2,2,2,0,0,0.871704,0.863602,"[0.9032, 0.824]",,,0.304
+dev,oracle,cigarette,1333,batch_8/000033.jpg,cigarette butt,,,4,4,4,0,0,0.782204,0.724411,"[0.6854, 0.5751, 0.803, 0.8341]",,,0.398
+dev,oracle,cigarette,1379,batch_8/000079.jpg,cigarette butt,,,1,1,1,0,0,0.772934,0.772934,[0.7729],,,0.267
+dev,oracle,cigarette,1413,batch_9/000013.jpg,cigarette butt,,,1,1,1,0,0,0.579170,0.579170,[0.5792],,,0.252
