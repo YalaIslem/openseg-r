@@ -1,0 +1,15 @@
+{
+ "subset": "dev",
+ "mode": "full",
+ "detector": "IDEA-Research/grounding-dino-tiny",
+ "sam": "facebook/sam2.1-hiera-small",
+ "box_threshold": 0.3,
+ "text_threshold": 0.3,
+ "prompt_set": "T1",
+ "prompts": {
+  "bottle": "bottle",
+  "can": "can",
+  "bag": "bag",
+  "cigarette": "cigarette"
+ }
+}
