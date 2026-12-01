@@ -132,3 +132,9 @@ Grounding DINO (seuil 0,20) exclut 0 **et** vaut au moins 0,02. Sinon, Grounding
 **Limites prévues.** Les textes sont ceux de la base, alors qu'OWLv2 est présenté avec des requêtes
 du type « a photo of a ... » ; l'effet de ce style n'est pas testé. Choisir le meilleur seuil sur le dev
 surestime le gain (les deux détecteurs en bénéficient de la même façon).
+
+**Amendement à l'expérience D, avant toute exécution d'OWLv2.** Le post-traitement d'OWLv2 est écrit
+dans `src/openseg/pipeline.py` (la fonction du processeur n'existe plus dans transformers 5.22.1).
+Une suppression des non-maxima (NMS, IoU 0,5) est appliquée aux boîtes d'OWLv2, qui propose une boîte
+par zone d'image ; Grounding DINO n'en utilise pas. La convention de remise à l'échelle des boîtes
+(image carrée remplie ou image d'origine) est mesurée avant l'expérience, avec 40 paires du dev.

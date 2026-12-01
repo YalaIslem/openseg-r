@@ -11,6 +11,7 @@ import inspect
 import numpy as np
 import torch
 from PIL import Image
+from torchvision.ops import nms
 from transformers import (
     AutoModelForZeroShotObjectDetection,
     AutoProcessor,
@@ -34,14 +35,17 @@ class OpenVocabSegmenter:
         sam_id: str = "facebook/sam2.1-hiera-small",
         device: str | None = None,
         owl_square: bool = True,
+        owl_nms_iou: float = 0.5,
     ):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.detector_id = detector_id
         self.is_owl = "owlv2" in detector_id.lower()
-        # OWLv2 seulement. True : boîtes exprimées dans l'image carrée remplie
-        # (convention de l'ancienne doc). False : dans l'image d'origine (doc récente).
-        # La bonne valeur est déterminée par le contrôle de l'étape 3 (voir le journal).
+        # OWLv2 seulement.
+        # owl_square=True  : boîtes exprimées dans l'image carrée remplie (padded).
+        # owl_square=False : boîtes exprimées dans l'image d'origine.
+        # La bonne valeur est déterminée par le contrôle de l'étape 3.
         self.owl_square = owl_square
+        self.owl_nms_iou = owl_nms_iou
 
         if self.is_owl:
             from transformers import Owlv2ForObjectDetection, Owlv2Processor
@@ -104,19 +108,33 @@ class OpenVocabSegmenter:
 
         w, h = image.size
         side = max(w, h)
-        sizes = [[side, side]] if self.owl_square else [[h, w]]
-        res = self.det_processor.post_process_object_detection(
-            outputs=outputs, threshold=box_threshold, target_sizes=torch.tensor(sizes)
-        )[0]
-        boxes = res["boxes"].cpu().numpy().astype(float).reshape(-1, 4)
-        scores = res["scores"].cpu().numpy().astype(float)
+        sx, sy = (side, side) if self.owl_square else (w, h)
+
+        # Post-traitement écrit ici : l'API du processeur a changé selon les versions.
+        # Une boîte et un score par zone de l'image ; une seule requête de texte.
+        logits = outputs.logits[0]                              # (n_zones, n_requêtes)
+        scores = torch.sigmoid(logits.max(dim=-1).values)       # (n_zones,)
+        cx, cy, bw, bh = outputs.pred_boxes[0].unbind(-1)       # centre + taille, dans [0, 1]
+        boxes = torch.stack([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], dim=-1)
+        boxes = boxes * torch.tensor([sx, sy, sx, sy], dtype=boxes.dtype, device=boxes.device)
+
+        keep = scores >= box_threshold
+        boxes, scores = boxes[keep], scores[keep]
 
         # Le remplissage carré peut déborder de l'image : on rogne, puis on écarte
         # les boîtes dégénérées (SAM 2 n'en veut pas).
-        boxes[:, [0, 2]] = boxes[:, [0, 2]].clip(0, w)
-        boxes[:, [1, 3]] = boxes[:, [1, 3]].clip(0, h)
-        keep = ((boxes[:, 2] - boxes[:, 0]) >= 1) & ((boxes[:, 3] - boxes[:, 1]) >= 1)
-        boxes, scores = boxes[keep], scores[keep]
+        boxes[:, [0, 2]] = boxes[:, [0, 2]].clamp(0, w)
+        boxes[:, [1, 3]] = boxes[:, [1, 3]].clamp(0, h)
+        ok = ((boxes[:, 2] - boxes[:, 0]) >= 1) & ((boxes[:, 3] - boxes[:, 1]) >= 1)
+        boxes, scores = boxes[ok], scores[ok]
+
+        # Suppression des doublons (une boîte par zone d'image => beaucoup de quasi-doublons)
+        if len(boxes):
+            keep = nms(boxes, scores, self.owl_nms_iou)
+            boxes, scores = boxes[keep], scores[keep]
+
+        boxes = boxes.float().cpu().numpy().astype(float).reshape(-1, 4)
+        scores = scores.float().cpu().numpy().astype(float)
         return boxes, scores, [query] * len(boxes)
 
     @torch.no_grad()
