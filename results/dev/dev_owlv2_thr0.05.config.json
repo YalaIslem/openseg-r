@@ -1,0 +1,8 @@
+{
+ "subset": "dev",
+ "mode": "full",
+ "detector": "google/owlv2-base-patch16-ensemble",
+ "sam": "facebook/sam2.1-hiera-small",
+ "box_threshold": 0.05,
+ "text_threshold": 0.3
+}

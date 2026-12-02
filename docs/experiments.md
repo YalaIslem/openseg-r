@@ -138,3 +138,36 @@ dans `src/openseg/pipeline.py` (la fonction du processeur n'existe plus dans tra
 Une suppression des non-maxima (NMS, IoU 0,5) est appliquée aux boîtes d'OWLv2, qui propose une boîte
 par zone d'image ; Grounding DINO n'en utilise pas. La convention de remise à l'échelle des boîtes
 (image carrée remplie ou image d'origine) est mesurée avant l'expérience, avec 40 paires du dev.
+
+
+
+## Expérience D : résultats (02/12/2026)
+
+Dev, 80 paires. OWLv2 `google/owlv2-base-patch16-ensemble` + SAM 2.1 small ; textes de base ; NMS (IoU 0,5) ;
+boîtes en convention « image carrée remplie ». Toutes les valeurs viennent d'un GPU T4 : une première
+exécution à 0,05 avait tourné sur CPU (session sans GPU), ses 37 paires ont été supprimées.
+
+| Détecteur | Seuil | bottle | can | bag | cigarette | macro | Prédictions | Précision | Rappel | Temps détecteur médian (s) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Grounding DINO | 0,20 | 0,773 | 0,789 | 0,652 | 0,029 | 0,561 | 282 | 0,39 | 0,75 | 0,52 |
+| Grounding DINO | 0,30 | 0,816 | 0,591 | 0,707 | 0,056 | 0,543 | 149 | 0,54 | 0,55 | 0,48 |
+| OWLv2 | 0,05 | 0,671 | 0,657 | 0,622 | 0,082 | 0,508 | 629 | 0,18 | 0,76 | 2,21 |
+| OWLv2 | 0,10 | 0,752 | 0,764 | 0,652 | 0,145 | 0,578 | 262 | 0,39 | 0,70 | 2,28 |
+| OWLv2 | 0,20 | 0,700 | 0,626 | 0,687 | 0,068 | 0,520 | 113 | 0,76 | 0,59 | 2,27 |
+| OWLv2 | 0,30 | 0,595 | 0,536 | 0,652 | 0,029 | 0,453 | 70 | 0,91 | 0,44 | 2,16 |
+
+Écart apparié OWLv2 0,10 moins Grounding DINO 0,20 : bottle -0,021 [-0,10 ; +0,06], can -0,025 [-0,21 ; +0,17],
+bag -0,000 [-0,07 ; +0,08], cigarette +0,116 [+0,01 ; +0,25], macro +0,018 [-0,05 ; +0,08].
+
+**Verdicts.** D1 confirmée (meilleur seuil 0,10 ; 0,30 est le pire). D2 non tranchée : face à DINO à 0,20 le gain sur
+cigarette est significatif, mais le meilleur résultat de DINO sur ce groupe était 0,125 (seuil 0,4) et le rappel
+d'OWLv2 reste de 0,159 à son meilleur seuil. D3 infirmée. D4 : détecteur environ 4 à 5 fois plus lent.
+
+**Décision.** Grounding DINO conservé : le gain macro (+0,018, IC [-0,05 ; +0,08]) n'exclut pas 0 et reste sous
+le minimum de 0,02. Pas de détecteur par groupe (sélection après coup sur 20 paires).
+
+**Observations.** À nombre de prédictions voisin (262 contre 282), précision et rappel des deux détecteurs sont proches :
+le détecteur n'explique pas à lui seul l'écart à l'oracle (0,860).
+
+**Limites.** Deux détecteurs seulement (Grounding DINO tiny, OWLv2 base). Les textes ne sont pas adaptés au style
+d'OWLv2. Le meilleur seuil de chaque détecteur est choisi sur le dev, ce qui surestime légèrement chacun.
