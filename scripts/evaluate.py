@@ -1,12 +1,14 @@
 """Évaluation du pipeline sur le découpage TACO (protocole : docs/protocol.md).
 
 Modes :
-  full   : Grounding DINO (texte -> boîtes) puis SAM 2 (boîtes -> masques)
+  full   : détecteur (texte -> boîtes) puis SAM 2 (boîtes -> masques)
   oracle : SAM 2 reçoit les boîtes englobantes des masques de référence
            (borne haute de SAM 2 seul, indépendante du détecteur)
 
 Textes : par défaut ceux de configs/categories.json. Avec --prompts-file et
 --prompt-set, les textes d'un jeu nommé remplacent ceux des groupes listés.
+Seuils : --box-threshold pour tous ; --threshold-by-group '{"can": 0.2}' remplace
+le seuil des groupes listés.
 
 Une paire qui plante est consignée dans <out>.errors.json et exclue du CSV
 (ce n'est PAS un IoU de 0). Une paire sans aucune prédiction compte pour 0.
@@ -86,6 +88,8 @@ def main() -> None:
     ap.add_argument("--mode", choices=["full", "oracle"], default="full")
     ap.add_argument("--box-threshold", type=float, default=0.3)
     ap.add_argument("--text-threshold", type=float, default=0.3)
+    ap.add_argument("--threshold-by-group", default=None,
+                    help='JSON : {"groupe": seuil de boîte} remplaçant --box-threshold')
     ap.add_argument("--detector", default="IDEA-Research/grounding-dino-tiny")
     ap.add_argument("--sam", default="facebook/sam2.1-hiera-small")
     ap.add_argument("--prompts-file", default=None, help="JSON : {jeu: {groupe: texte}}")
@@ -107,6 +111,10 @@ def main() -> None:
     if args.prompts_file and args.mode == "oracle":
         sys.exit("Les textes ne servent à rien en mode oracle.")
 
+    by_group = json.loads(args.threshold_by_group) if args.threshold_by_group else {}
+    if by_group and args.mode == "oracle":
+        sys.exit("Les seuils ne servent à rien en mode oracle.")
+
     prompts = {}
     if args.prompts_file:
         all_sets = json.loads(Path(args.prompts_file).read_text(encoding="utf-8"))
@@ -124,6 +132,8 @@ def main() -> None:
         cfg.update(box_threshold=args.box_threshold, text_threshold=args.text_threshold)
         if prompts:
             cfg.update(prompt_set=args.prompt_set, prompts=prompts)
+        if by_group:
+            cfg.update(threshold_by_group=by_group)
     out.parent.mkdir(parents=True, exist_ok=True)
     cfg_path = out.with_suffix(".config.json")
     if cfg_path.exists() and json.loads(cfg_path.read_text()) != cfg:
@@ -131,9 +141,9 @@ def main() -> None:
     cfg_path.write_text(json.dumps(cfg, indent=1, ensure_ascii=False))
 
     ds = TacoSubset(args.root, args.split, args.categories, args.subset)
-    unknown = set(prompts) - set(ds.prompts)
+    unknown = (set(prompts) | set(by_group)) - set(ds.prompts)
     if unknown:
-        sys.exit(f"Groupes inconnus dans le jeu de textes : {sorted(unknown)}")
+        sys.exit(f"Groupes inconnus : {sorted(unknown)}")
     idx = list(range(len(ds)))
     if args.limit:
         step = max(1, len(ds) // args.limit)
@@ -165,11 +175,11 @@ def main() -> None:
                 s = ds[i]
                 image, gt = s["image"], s["gt_masks"]
                 prompt = prompts.get(s["group"], s["prompt"])
+                thr = by_group.get(s["group"], args.box_threshold)
 
                 t0 = time.perf_counter()
                 if args.mode == "full":
-                    boxes, scores, labels = seg.detect(image, prompt,
-                                                       args.box_threshold, args.text_threshold)
+                    boxes, scores, labels = seg.detect(image, prompt, thr, args.text_threshold)
                     max_score = f"{float(scores.max()):.4f}" if len(scores) else ""
                 else:
                     boxes, max_score, labels = boxes_from_masks(gt), "", []
@@ -187,7 +197,7 @@ def main() -> None:
                 w.writerow({
                     "subset": args.subset, "mode": args.mode, "group": s["group"],
                     "image_id": s["image_id"], "file_name": s["file_name"], "prompt": prompt,
-                    "box_threshold": args.box_threshold if args.mode == "full" else "",
+                    "box_threshold": thr if args.mode == "full" else "",
                     "text_threshold": args.text_threshold if args.mode == "full" else "",
                     "n_gt": res["n_gt"], "n_pred": res["n_pred"],
                     "tp": res["tp"], "fp": res["fp"], "fn": res["fn"],

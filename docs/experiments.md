@@ -171,3 +171,29 @@ le détecteur n'explique pas à lui seul l'écart à l'oracle (0,860).
 
 **Limites.** Deux détecteurs seulement (Grounding DINO tiny, OWLv2 base). Les textes ne sont pas adaptés au style
 d'OWLv2. Le meilleur seuil de chaque détecteur est choisi sur le dev, ce qui surestime légèrement chacun.
+
+
+
+
+
+
+## Configuration finale (gelée le 02/12/2026, avant tout usage du test)
+
+Fichier : `configs/final_config.json`. Grounding DINO tiny + SAM 2.1 small ; `text_threshold` 0,3 ;
+textes de `configs/categories.json` (bottle, can, plastic bag, cigarette butt) ; seuil de boîte 0,3, sauf
+`can` à 0,2 (expérience A : +0,198 [+0,05 ; +0,37], le gain dépasse l'intervalle de confiance).
+Les expériences B (texte), C (taille de SAM 2) et D (détecteur) n'ont pas modifié la configuration
+(règles de décision non remplies).
+
+**Test : trois exécutions, déclarées à l'avance, toutes rapportées.**
+1. Configuration finale.
+2. Référence avec un seuil unique de 0,3 (vérifie si le choix par groupe se généralise).
+3. Oracle (SAM 2 small, boîtes de référence).
+Aucune modification de la configuration après lecture de ces résultats.
+
+**Hypothèses.**
+- T1 : le macro de la configuration finale sur le test est inférieur à l'estimation du dev (0,592, optimiste).
+- T2 : le gain de can à 0,2 par rapport à 0,3 est plus faible sur le test que sur le dev (+0,198) et peut ne pas être significatif.
+- T3 : le groupe cigarette reste sous 0,15 d'IoU union.
+
+**Suite.** Robustesse (phase 5) sur le dev, configuration gelée.
