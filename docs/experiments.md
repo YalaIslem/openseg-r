@@ -197,3 +197,73 @@ Aucune modification de la configuration après lecture de ces résultats.
 - T3 : le groupe cigarette reste sous 0,15 d'IoU union.
 
 **Suite.** Robustesse (phase 5) sur le dev, configuration gelée.
+
+
+
+
+## Test final : résultats (02/12/2026)
+
+Test, 160 paires (40 par groupe), trois exécutions déclarées à l'avance. L'exécution « finale » a repris
+3 paires déjà présentes dans son CSV (même configuration, vérifiée par le fichier de configuration associé).
+
+IoU union moyen [IC 95 % bootstrap] :
+
+| Configuration | bottle | can | bag | cigarette | macro |
+|---|---|---|---|---|---|
+| Finale (can à 0,2, sinon 0,3) | 0,769 | 0,786 | 0,787 | 0,045 | 0,597 [0,56 ; 0,63] |
+| Seuil unique 0,3 | 0,769 | 0,639 | 0,787 | 0,045 | 0,560 [0,51 ; 0,60] |
+| Oracle (boîtes de référence) | 0,918 | 0,931 | 0,934 | 0,711 | 0,873 [0,86 ; 0,88] |
+
+Référence : la même configuration sur le dev donnait 0,592.
+
+Configuration finale, comptes : bottle 62 objets / 81 prédictions / 53 corrects ; can 60 / 64 / 52 ;
+bag 56 / 81 / 48 ; cigarette 104 / 90 / 18 (précision 0,20, rappel 0,17).
+
+Écarts appariés : finale - seuil 0,3 : can +0,147 [+0,04 ; +0,27], macro +0,037 [+0,01 ; +0,07] (autres groupes : 0).
+Oracle - finale : bottle +0,149 [+0,08 ; +0,23], can +0,144 [+0,06 ; +0,23], bag +0,147 [+0,07 ; +0,23],
+cigarette +0,666 [+0,63 ; +0,69], macro +0,277 [+0,24 ; +0,31]. Le mégot représente 60 % de la perte
+totale par rapport à l'oracle.
+
+**Verdicts.** T1 infirmée (0,597 contre 0,592 estimé sur le dev). T2 confirmée en grandeur : +0,147 contre +0,198
+sur le dev, toujours significatif. T3 confirmée (0,045).
+
+**Conclusion.** Sur le test, le pipeline atteint un macro de 0,597 ; avec des boîtes parfaites SAM 2 atteint 0,873.
+La perte vient de la détection, surtout du groupe cigarette (18 mégots sur 104 trouvés). Le seuil de 0,2
+pour can, choisi sur le dev, est confirmé sur le test.
+
+**Limites.** 40 paires par groupe. Les écarts par groupe entre dev et test (de -0,05 à +0,08) montrent le bruit
+d'échantillonnage. L'oracle est une borne haute de SAM 2, pas une performance du système.
+Le test n'est plus utilisé après cette étape.
+
+
+
+
+
+## Phase 5 : robustesse (pré-enregistrée avant exécution)
+
+**Question.** Comment l'IoU union évolue-t-il quand l'image est dégradée, et quelle dégradation est la plus nuisible ?
+
+**Réglages.** Configuration finale gelée (`configs/final_config.json`), dev uniquement (80 paires), test non utilisé.
+L'image est dégradée, les masques de référence ne changent pas (aucune dégradation géométrique).
+Dégradations (`src/openseg/degrade.py`), 4 niveaux chacune, fixés ici avant de voir un résultat :
+- blur : flou gaussien, écart-type 0,25 / 0,5 / 1 / 2 % du plus grand côté de l'image ;
+- noise : bruit gaussien additif, écart-type 0,02 / 0,05 / 0,10 / 0,20 (échelle 0-1) ;
+- dark : luminosité multipliée par 0,6 / 0,4 / 0,25 / 0,12 ;
+- bright (surexposition) : luminosité multipliée par 1,5 / 2 / 3 / 5, avec saturation ;
+- contrast : contraste multiplié par 0,7 / 0,5 / 0,3 / 0,15 autour de la moyenne.
+Le niveau 0 (image intacte) est recalculé dans la même exécution ; il doit redonner la configuration
+finale sur le dev (macro 0,592).
+
+**Hypothèses.**
+- R1 : au niveau 4, le flou est la dégradation qui fait le plus baisser le macro.
+- R2 : pour chaque dégradation, le macro baisse de façon monotone avec le niveau, à bruit près.
+- R3 : le groupe cigarette, déjà proche de 0, change peu en valeur absolue ; les baisses se voient
+  surtout sur bottle, can et bag.
+- R4 : le bruit au niveau 1 et le contraste au niveau 1 font baisser le macro de moins de 0,02.
+
+**Règle de décision.** Un effet est retenu si l'écart macro apparié à l'image intacte a un intervalle
+de confiance à 95 % qui exclut 0 **et** dépasse 0,02 en valeur absolue.
+
+**Limites prévues.** Les niveaux sont des choix arbitraires. Les dégradations sont synthétiques (flou gaussien,
+bruit additif) et ne reproduisent pas le flou de bougé ni la compression. Une seule graine de bruit par image.
+20 paires par groupe.
