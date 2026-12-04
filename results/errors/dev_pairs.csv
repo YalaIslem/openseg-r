@@ -1,0 +1,81 @@
+subset,group,image_id,file_name,prompt,box_threshold,n_gt,n_pred,tp,fp,fn,union_iou
+dev,bag,104,batch_10/000003.jpg,plastic bag,0.3,1,5,1,4,0,0.180303
+dev,bag,105,batch_10/000004.jpg,plastic bag,0.3,1,4,1,3,0,0.106147
+dev,bag,110,batch_10/000009.jpg,plastic bag,0.3,1,1,1,0,0,0.857027
+dev,bag,245,batch_11/000044.jpg,plastic bag,0.3,1,1,1,0,0,0.854520
+dev,bag,332,batch_12/000031.jpg,plastic bag,0.3,1,3,1,2,0,0.844878
+dev,bag,340,batch_12/000039.jpg,plastic bag,0.3,1,1,1,0,0,0.979551
+dev,bag,370,batch_12/000069.jpg,plastic bag,0.3,1,1,1,0,0,0.990271
+dev,bag,481,batch_13/000080.jpg,plastic bag,0.3,1,1,1,0,0,0.936991
+dev,bag,674,batch_15/000073.jpg,plastic bag,0.3,2,3,2,1,0,0.584138
+dev,bag,689,batch_2/000005.JPG,plastic bag,0.3,1,2,1,1,0,0.302670
+dev,bag,838,batch_3/IMG_4913.JPG,plastic bag,0.3,1,1,1,0,0,0.975295
+dev,bag,1202,batch_7/000035.JPG,plastic bag,0.3,1,2,1,1,0,0.875093
+dev,bag,1203,batch_7/000036.JPG,plastic bag,0.3,2,2,2,0,0,0.862644
+dev,bag,1213,batch_7/000049.JPG,plastic bag,0.3,1,2,1,1,0,0.548754
+dev,bag,1215,batch_7/000051.JPG,plastic bag,0.3,2,2,2,0,0,0.928587
+dev,bag,1227,batch_7/000065.JPG,plastic bag,0.3,1,1,1,0,0,0.953920
+dev,bag,1290,batch_7/000133.JPG,plastic bag,0.3,1,1,1,0,0,0.942237
+dev,bag,1353,batch_8/000053.jpg,plastic bag,0.3,1,2,0,2,1,0.000000
+dev,bag,1355,batch_8/000055.jpg,plastic bag,0.3,3,3,1,2,2,0.876804
+dev,bag,1471,batch_9/000071.jpg,plastic bag,0.3,1,2,1,1,0,0.543162
+dev,bottle,76,batch_1/000098.JPG,bottle,0.3,1,1,1,0,0,0.953259
+dev,bottle,115,batch_10/000014.jpg,bottle,0.3,1,1,1,0,0,0.882762
+dev,bottle,130,batch_10/000029.jpg,bottle,0.3,1,1,1,0,0,0.840946
+dev,bottle,148,batch_10/000047.jpg,bottle,0.3,1,1,1,0,0,0.938529
+dev,bottle,299,batch_11/000098.jpg,bottle,0.3,1,1,1,0,0,0.896518
+dev,bottle,526,batch_14/000025.jpg,bottle,0.3,1,1,1,0,0,0.955932
+dev,bottle,597,batch_14/000096.jpg,bottle,0.3,1,1,1,0,0,0.857311
+dev,bottle,663,batch_15/000062.jpg,bottle,0.3,1,2,1,1,0,0.280638
+dev,bottle,782,batch_3/IMG_4992.JPG,bottle,0.3,1,1,1,0,0,0.972630
+dev,bottle,1000,batch_5/000101.JPG,bottle,0.3,1,1,1,0,0,0.947518
+dev,bottle,1107,batch_6/000072.JPG,bottle,0.3,8,9,3,6,5,0.173841
+dev,bottle,1120,batch_6/000058.JPG,bottle,0.3,2,2,2,0,0,0.979500
+dev,bottle,1131,batch_6/000047.JPG,bottle,0.3,1,1,1,0,0,0.939271
+dev,bottle,1160,batch_6/000015.JPG,bottle,0.3,2,2,2,0,0,0.944618
+dev,bottle,1277,batch_7/000119.JPG,bottle,0.3,1,1,1,0,0,0.854480
+dev,bottle,1313,batch_8/000013.jpg,bottle,0.3,1,1,1,0,0,0.963102
+dev,bottle,1337,batch_8/000037.jpg,bottle,0.3,1,1,1,0,0,0.917283
+dev,bottle,1405,batch_9/000005.jpg,bottle,0.3,1,1,1,0,0,0.806087
+dev,bottle,1497,batch_9/000097.jpg,bottle,0.3,2,2,2,0,0,0.967926
+dev,bottle,1499,batch_9/000099.jpg,bottle,0.3,1,1,0,1,1,0.248930
+dev,can,46,batch_1/000038.jpg,can,0.2,3,3,3,0,0,0.975255
+dev,can,55,batch_1/000073.JPG,can,0.2,1,1,1,0,0,0.987972
+dev,can,75,batch_1/000062.JPG,can,0.2,2,2,2,0,0,0.934307
+dev,can,96,batch_1/000004.jpg,can,0.2,1,1,1,0,0,0.971389
+dev,can,135,batch_10/000034.jpg,can,0.2,1,1,1,0,0,0.935449
+dev,can,455,batch_13/000054.jpg,can,0.2,15,14,14,0,1,0.908398
+dev,can,570,batch_14/000069.jpg,can,0.2,1,2,1,1,0,0.932428
+dev,can,691,batch_2/000007.JPG,can,0.2,1,1,1,0,0,0.974069
+dev,can,708,batch_2/000026.JPG,can,0.2,1,2,1,1,0,0.469031
+dev,can,713,batch_2/000033.JPG,can,0.2,1,1,1,0,0,0.895303
+dev,can,722,batch_2/000042.JPG,can,0.2,1,1,1,0,0,0.976286
+dev,can,727,batch_2/000048.JPG,can,0.2,1,1,1,0,0,0.976448
+dev,can,1028,batch_5/000011.JPG,can,0.2,1,1,1,0,0,0.930488
+dev,can,1098,batch_6/000082.JPG,can,0.2,1,1,0,1,1,0.000000
+dev,can,1152,batch_6/000024.JPG,can,0.2,1,1,1,0,0,0.929100
+dev,can,1276,batch_7/000118.JPG,can,0.2,1,1,1,0,0,0.956608
+dev,can,1308,batch_8/000008.jpg,can,0.2,1,1,1,0,0,0.964804
+dev,can,1309,batch_8/000009.jpg,can,0.2,1,3,1,2,0,0.106757
+dev,can,1314,batch_8/000014.jpg,can,0.2,12,10,9,1,3,0.635711
+dev,can,1329,batch_8/000029.jpg,can,0.2,1,2,1,1,0,0.321520
+dev,cigarette,57,batch_1/000076.JPG,cigarette butt,0.3,6,2,0,2,6,0.253788
+dev,cigarette,155,batch_10/000054.jpg,cigarette butt,0.3,1,3,0,3,1,0.000000
+dev,cigarette,188,batch_10/000087.jpg,cigarette butt,0.3,2,2,0,2,2,0.000000
+dev,cigarette,347,batch_12/000046.jpg,cigarette butt,0.3,3,2,0,2,3,0.000000
+dev,cigarette,504,batch_14/000003.jpg,cigarette butt,0.3,1,2,1,1,0,0.181731
+dev,cigarette,618,batch_15/000017.jpg,cigarette butt,0.3,1,2,0,2,1,0.000000
+dev,cigarette,625,batch_15/000024.jpg,cigarette butt,0.3,6,3,1,2,5,0.095485
+dev,cigarette,718,batch_2/000038.JPG,cigarette butt,0.3,2,1,0,1,2,0.000000
+dev,cigarette,728,batch_2/000050.JPG,cigarette butt,0.3,4,4,0,4,4,0.000000
+dev,cigarette,758,batch_2/000082.JPG,cigarette butt,0.3,2,2,0,2,2,0.000000
+dev,cigarette,964,batch_5/000071.JPG,cigarette butt,0.3,1,3,0,3,1,0.000110
+dev,cigarette,1027,batch_5/000010.JPG,cigarette butt,0.3,1,2,1,1,0,0.027691
+dev,cigarette,1045,batch_5/000028.JPG,cigarette butt,0.3,2,2,1,1,1,0.011186
+dev,cigarette,1241,batch_7/000080.JPG,cigarette butt,0.3,1,1,0,1,1,0.000000
+dev,cigarette,1281,batch_7/000123.JPG,cigarette butt,0.3,1,3,1,2,0,0.018045
+dev,cigarette,1319,batch_8/000019.jpg,cigarette butt,0.3,2,3,1,2,1,0.242548
+dev,cigarette,1325,batch_8/000025.jpg,cigarette butt,0.3,2,4,2,2,0,0.064882
+dev,cigarette,1333,batch_8/000033.jpg,cigarette butt,0.3,4,5,2,3,2,0.226494
+dev,cigarette,1379,batch_8/000079.jpg,cigarette butt,0.3,1,2,0,2,1,0.000000
+dev,cigarette,1413,batch_9/000013.jpg,cigarette butt,0.3,1,1,0,1,1,0.000000

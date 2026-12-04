@@ -1,0 +1,146 @@
+subset,group,image_id,file_name,pred_index,score,area_frac,fp_class,detail
+test,bag,85,batch_1/000107.JPG,0,0.7726,0.023336,F1,Drink can
+test,bag,98,batch_1/000127.JPG,0,0.5703,0.466596,F1,Plastic film
+test,bag,98,batch_1/000127.JPG,1,0.4277,0.157986,F1,Plastic film
+test,bag,98,batch_1/000127.JPG,2,0.3574,0.131087,F1,Food Can
+test,bag,98,batch_1/000127.JPG,3,0.3039,0.988075,F2,
+test,bag,107,batch_10/000006.jpg,1,0.3287,0.057482,F2,
+test,bag,127,batch_10/000026.jpg,0,0.3103,0.133157,F2,
+test,bag,229,batch_11/000028.jpg,2,0.3615,0.057047,F1,Styrofoam piece
+test,bag,229,batch_11/000028.jpg,3,0.3513,0.038266,F1,Other plastic bottle
+test,bag,229,batch_11/000028.jpg,5,0.3432,0.077511,F1,Styrofoam piece
+test,bag,229,batch_11/000028.jpg,6,0.3021,0.448600,F2,
+test,bag,264,batch_11/000063.jpg,1,0.5669,0.003118,F1,Plastic film
+test,bag,281,batch_11/000080.jpg,1,0.5924,0.018077,F1,Plastic film
+test,bag,344,batch_12/000043.jpg,0,0.6168,0.004588,F1,Drink can
+test,bag,344,batch_12/000043.jpg,1,0.3902,0.001753,F1,Drink can
+test,bag,344,batch_12/000043.jpg,2,0.3392,0.003941,F1,Plastic film
+test,bag,344,batch_12/000043.jpg,3,0.3222,0.002416,F1,Drink can
+test,bag,344,batch_12/000043.jpg,5,0.3003,0.002045,F1,Clear plastic bottle
+test,bag,385,batch_12/000084.jpg,1,0.4463,0.080965,F2,
+test,bag,387,batch_12/000086.jpg,0,0.7343,0.028650,F1,Plastic film
+test,bag,387,batch_12/000086.jpg,2,0.5714,0.029029,F1,Meal carton
+test,bag,388,batch_12/000087.jpg,1,0.7338,0.036296,F1,Disposable plastic cup
+test,bag,388,batch_12/000087.jpg,2,0.5191,0.046490,F1,Meal carton
+test,bag,1079,batch_6/000102.JPG,1,0.5788,0.002998,F1,Clear plastic bottle
+test,bag,1079,batch_6/000102.JPG,2,0.3808,0.003361,F3,
+test,bag,1233,batch_7/000071.JPG,0,0.6787,0.007148,F3,
+test,bag,1248,batch_7/000087.JPG,0,0.5177,0.004979,F1,Disposable plastic cup
+test,bag,1248,batch_7/000087.JPG,1,0.6037,0.005654,F1,Disposable plastic cup
+test,bag,1248,batch_7/000087.JPG,2,0.5180,0.004768,F1,Disposable plastic cup
+test,bag,1248,batch_7/000087.JPG,3,0.5982,0.006464,F1,Clear plastic bottle
+test,bag,1408,batch_9/000008.jpg,1,0.5946,0.036294,F1,Other plastic bottle
+test,bag,1408,batch_9/000008.jpg,2,0.4163,0.023721,F1,Clear plastic bottle
+test,bag,1408,batch_9/000008.jpg,3,0.3462,0.020781,F1,Clear plastic bottle
+test,bottle,5,batch_1/000047.jpg,1,0.4870,0.152681,F1,Food Can
+test,bottle,5,batch_1/000047.jpg,2,0.4730,0.143631,F1,Food Can
+test,bottle,28,batch_1/000024.jpg,0,0.6120,0.023545,F1,Drink can
+test,bottle,28,batch_1/000024.jpg,1,0.4632,0.023822,F1,Drink can
+test,bottle,28,batch_1/000024.jpg,2,0.3602,0.039761,F1,Drink can
+test,bottle,784,batch_3/IMG_4996.JPG,1,0.4037,0.030400,F1,Drink can
+test,bottle,853,batch_3/IMG_4941.JPG,2,0.5974,0.002327,F1,Other plastic wrapper
+test,bottle,853,batch_3/IMG_4941.JPG,3,0.3190,0.003109,F1,Paper bag
+test,bottle,853,batch_3/IMG_4941.JPG,4,0.3126,0.000764,F1,Other plastic
+test,bottle,860,batch_3/IMG_4969.JPG,3,0.4193,0.001449,F1,Drink carton
+test,bottle,860,batch_3/IMG_4969.JPG,4,0.3456,0.000314,F3,
+test,bottle,860,batch_3/IMG_4969.JPG,5,0.4534,0.000561,F1,Paper cup
+test,bottle,860,batch_3/IMG_4969.JPG,6,0.3559,0.000483,F3,
+test,bottle,860,batch_3/IMG_4969.JPG,7,0.3096,0.000391,F1,Drink carton
+test,bottle,996,batch_5/000067.JPG,1,0.4071,0.001662,F1,Cigarette
+test,bottle,1081,batch_6/000100.JPG,0,0.4120,0.004464,F3,
+test,bottle,1081,batch_6/000100.JPG,2,0.3194,0.016152,F2,
+test,bottle,1088,batch_6/000093.JPG,1,0.3273,0.009171,F2,
+test,bottle,1094,batch_6/000087.JPG,1,0.4874,0.002742,F1,Other plastic wrapper
+test,bottle,1101,batch_6/000078.JPG,2,0.6205,0.012763,F1,Aerosol
+test,bottle,1101,batch_6/000078.JPG,3,0.3580,0.019897,F2,
+test,bottle,1153,batch_6/000023.JPG,0,0.4749,0.010101,F2,
+test,bottle,1246,batch_7/000085.JPG,3,0.6396,0.007313,F1,Paper cup
+test,bottle,1246,batch_7/000085.JPG,8,0.4649,0.010434,F2,
+test,bottle,1246,batch_7/000085.JPG,9,0.3156,0.001060,F1,Other plastic wrapper
+test,bottle,1347,batch_8/000047.jpg,1,0.3134,0.009490,F1,Egg carton
+test,bottle,1373,batch_8/000073.jpg,1,0.5514,0.023270,F1,Disposable plastic cup
+test,bottle,1373,batch_8/000073.jpg,2,0.5262,0.038672,F1,Plastic lid
+test,can,27,batch_1/000023.jpg,1,0.3208,0.021574,F1,Clear plastic bottle
+test,can,89,batch_1/000115.JPG,1,0.2308,0.029229,F1,Clear plastic bottle
+test,can,621,batch_15/000020.jpg,1,0.3047,0.008187,F2,
+test,can,764,batch_2/000049.JPG,0,0.4011,0.002426,F1,Clear plastic bottle
+test,can,866,batch_3/IMG_4948.JPG,0,0.3796,0.007401,F1,Clear plastic bottle
+test,can,866,batch_3/IMG_4948.JPG,1,0.3707,0.006248,F1,Clear plastic bottle
+test,can,1022,batch_5/000005.JPG,0,0.3499,0.060169,F1,Paper cup
+test,can,1162,batch_6/000013.JPG,1,0.2217,0.015765,F1,Crisp packet
+test,can,1162,batch_6/000013.JPG,2,0.2094,0.031398,F1,Crisp packet
+test,can,1388,batch_8/000088.jpg,1,0.2445,0.008588,F1,Clear plastic bottle
+test,can,1490,batch_9/000090.jpg,0,0.2746,0.033830,F1,Clear plastic bottle
+test,can,1490,batch_9/000090.jpg,1,0.2478,0.437881,F3,
+test,cigarette,60,batch_1/000081.JPG,0,0.7518,0.016621,F1,Clear plastic bottle
+test,cigarette,64,batch_1/000085.JPG,0,0.7556,0.035780,F1,Plastic straw
+test,cigarette,64,batch_1/000085.JPG,1,0.3403,0.002551,F3,
+test,cigarette,86,batch_1/000108.JPG,1,0.3481,0.064217,F1,Rope & strings
+test,cigarette,86,batch_1/000108.JPG,2,0.3019,0.003236,F3,
+test,cigarette,86,batch_1/000108.JPG,3,0.3307,0.002438,F3,
+test,cigarette,86,batch_1/000108.JPG,4,0.3216,0.001808,F3,
+test,cigarette,121,batch_10/000020.jpg,0,0.6660,0.113485,F3,
+test,cigarette,132,batch_10/000031.jpg,0,0.3185,0.373426,F3,
+test,cigarette,138,batch_10/000037.jpg,0,0.4466,0.002054,F1,Other carton
+test,cigarette,138,batch_10/000037.jpg,1,0.3639,0.000669,F1,Other carton
+test,cigarette,138,batch_10/000037.jpg,2,0.3273,0.825119,F3,
+test,cigarette,178,batch_10/000077.jpg,1,0.3776,0.007806,F1,Plastic film
+test,cigarette,194,batch_10/000093.jpg,0,0.4150,0.000931,F1,Unlabeled litter
+test,cigarette,194,batch_10/000093.jpg,1,0.3799,0.001463,F1,Unlabeled litter
+test,cigarette,194,batch_10/000093.jpg,2,0.3208,0.005731,F1,Glass bottle
+test,cigarette,196,batch_10/000095.jpg,0,0.4500,0.355037,F3,
+test,cigarette,196,batch_10/000095.jpg,1,0.4210,0.002479,F1,Aluminium foil
+test,cigarette,298,batch_11/000097.jpg,0,0.5542,0.004486,F1,Drink carton
+test,cigarette,298,batch_11/000097.jpg,1,0.3345,0.007966,F1,Unlabeled litter
+test,cigarette,298,batch_11/000097.jpg,2,0.3088,0.001756,F1,Unlabeled litter
+test,cigarette,325,batch_12/000024.jpg,1,0.3772,0.009358,F1,Clear plastic bottle
+test,cigarette,333,batch_12/000032.jpg,0,0.4800,0.006272,F1,Other plastic wrapper
+test,cigarette,333,batch_12/000032.jpg,2,0.3181,0.002661,F3,
+test,cigarette,348,batch_12/000047.jpg,0,0.5008,0.001524,F1,Clear plastic bottle
+test,cigarette,348,batch_12/000047.jpg,1,0.3056,0.000092,F3,
+test,cigarette,398,batch_12/000097.jpg,1,0.3908,0.018762,F1,Plastic straw
+test,cigarette,426,batch_13/000025.jpg,0,0.4037,0.004005,F1,Plastic straw
+test,cigarette,426,batch_13/000025.jpg,1,0.3841,0.008482,F1,Plastic straw
+test,cigarette,426,batch_13/000025.jpg,2,0.3003,0.008180,F1,Plastic straw
+test,cigarette,426,batch_13/000025.jpg,3,0.4039,0.004290,F1,Plastic straw
+test,cigarette,778,batch_3/IMG_4972.JPG,1,0.3009,0.000595,F1,Pop tab
+test,cigarette,781,batch_3/IMG_4980.JPG,0,0.3630,0.003803,F3,
+test,cigarette,781,batch_3/IMG_4980.JPG,1,0.3284,0.006334,F1,Other plastic wrapper
+test,cigarette,781,batch_3/IMG_4980.JPG,2,0.3706,0.004574,F1,Other plastic wrapper
+test,cigarette,781,batch_3/IMG_4980.JPG,3,0.3116,0.008820,F1,Other plastic wrapper
+test,cigarette,829,batch_3/IMG_4891.JPG,0,0.5633,0.000625,F3,
+test,cigarette,829,batch_3/IMG_4891.JPG,1,0.3319,0.000454,F1,Unlabeled litter
+test,cigarette,882,batch_4/000005.JPG,1,0.3457,0.006037,F1,Disposable plastic cup
+test,cigarette,905,batch_4/000031.JPG,0,0.3762,0.036379,F1,Plastic film
+test,cigarette,905,batch_4/000031.JPG,1,0.4571,0.001991,F1,Plastic film
+test,cigarette,1007,batch_5/000108.JPG,0,0.5294,0.007145,F1,Disposable plastic cup
+test,cigarette,1161,batch_6/000014.JPG,1,0.3523,0.008615,F1,Clear plastic bottle
+test,cigarette,1161,batch_6/000014.JPG,2,0.3122,0.000291,F3,
+test,cigarette,1193,batch_7/000022.JPG,1,0.3673,0.009367,F1,Plastic straw
+test,cigarette,1193,batch_7/000022.JPG,2,0.3361,0.063724,F1,Clear plastic bottle
+test,cigarette,1234,batch_7/000072.JPG,0,0.3167,0.104972,F3,
+test,cigarette,1234,batch_7/000072.JPG,1,0.3619,0.018984,F1,Clear plastic bottle
+test,cigarette,1234,batch_7/000072.JPG,2,0.3577,0.013528,F1,Other plastic bottle
+test,cigarette,1235,batch_7/000073.JPG,0,0.6978,0.006266,F1,Drink carton
+test,cigarette,1247,batch_7/000086.JPG,0,0.5885,0.006580,F1,Paper cup
+test,cigarette,1257,batch_7/000096.JPG,0,0.6850,0.014626,F1,Glass bottle
+test,cigarette,1321,batch_8/000021.jpg,0,0.3676,0.087589,F3,
+test,cigarette,1321,batch_8/000021.jpg,1,0.3883,0.334685,F3,
+test,cigarette,1321,batch_8/000021.jpg,2,0.3600,0.005618,F1,Glass bottle
+test,cigarette,1321,batch_8/000021.jpg,3,0.3712,0.101141,F3,
+test,cigarette,1328,batch_8/000028.jpg,0,0.5003,0.019430,F3,
+test,cigarette,1351,batch_8/000051.jpg,0,0.4958,0.016517,F1,Clear plastic bottle
+test,cigarette,1351,batch_8/000051.jpg,1,0.4503,0.002987,F1,Other plastic bottle
+test,cigarette,1351,batch_8/000051.jpg,3,0.3103,0.003419,F1,Other carton
+test,cigarette,1376,batch_8/000076.jpg,0,0.7254,0.005741,F1,Clear plastic bottle
+test,cigarette,1380,batch_8/000080.jpg,0,0.5895,0.009127,F1,Other plastic cup
+test,cigarette,1395,batch_8/000095.jpg,0,0.6640,0.030076,F1,Drink can
+test,cigarette,1404,batch_9/000004.jpg,1,0.3255,0.000449,F3,
+test,cigarette,1429,batch_9/000029.jpg,0,0.4887,0.008220,F1,Other plastic
+test,cigarette,1429,batch_9/000029.jpg,2,0.3751,0.001611,F3,
+test,cigarette,1451,batch_9/000051.jpg,0,0.3076,0.003678,F1,Glass bottle
+test,cigarette,1451,batch_9/000051.jpg,1,0.3480,0.286619,F3,
+test,cigarette,1452,batch_9/000052.jpg,0,0.4048,0.068332,F1,Wrapping paper
+test,cigarette,1452,batch_9/000052.jpg,1,0.3515,0.037294,F3,
+test,cigarette,1452,batch_9/000052.jpg,2,0.3215,0.201876,F3,
+test,cigarette,1466,batch_9/000066.jpg,1,0.3896,0.016856,F1,Disposable plastic cup
