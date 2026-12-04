@@ -267,3 +267,72 @@ de confiance à 95 % qui exclut 0 **et** dépasse 0,02 en valeur absolue.
 **Limites prévues.** Les niveaux sont des choix arbitraires. Les dégradations sont synthétiques (flou gaussien,
 bruit additif) et ne reproduisent pas le flou de bougé ni la compression. Une seule graine de bruit par image.
 20 paires par groupe.
+
+
+## Phase 5 : robustesse, résultats (04/12/2026)
+
+Dev, 80 paires, configuration finale gelée. L'exécution a été interrompue puis reprise (1142 lignes sur 1680
+déjà écrites : les niveaux complets jusqu'à bright 1 plus 22 paires de bright 2). La configuration enregistrée est
+identique et le bruit est déterministe par (image, dégradation, niveau). Contrôle : le niveau 0 redonne la
+configuration finale du dev (écart maximal par paire 0,000000, macro 0,592).
+
+Macro (IoU union) par niveau et écart apparié à l'image intacte [IC 95 %] :
+
+| Dégradation | Niveau 1 | Niveau 2 | Niveau 3 | Niveau 4 |
+|---|---|---|---|---|
+| blur | 0,477 (-0,115 [-0,16 ; -0,07]) | 0,331 (-0,261 [-0,33 ; -0,20]) | 0,208 (-0,384 [-0,45 ; -0,31]) | 0,103 (-0,489 [-0,55 ; -0,42]) |
+| noise | 0,588 (-0,004 [-0,01 ; +0,00]) | 0,596 (+0,004 [-0,01 ; +0,03]) | 0,586 (-0,006 [-0,03 ; +0,02]) | 0,564 (-0,028 [-0,06 ; +0,00]) |
+| dark | 0,589 (-0,003 [-0,01 ; +0,00]) | 0,576 (-0,016 [-0,04 ; +0,00]) | 0,566 (-0,026 [-0,05 ; -0,00]) | 0,514 (-0,078 [-0,12 ; -0,04]) |
+| bright | 0,559 (-0,033 [-0,06 ; -0,01]) | 0,516 (-0,076 [-0,13 ; -0,03]) | 0,446 (-0,147 [-0,21 ; -0,09]) | 0,322 (-0,271 [-0,34 ; -0,20]) |
+| contrast | 0,584 (-0,008 [-0,02 ; +0,00]) | 0,583 (-0,009 [-0,02 ; +0,00]) | 0,567 (-0,026 [-0,05 ; -0,01]) | 0,515 (-0,077 [-0,11 ; -0,04]) |
+
+Image intacte : 0,592.
+
+**Effets retenus** (IC sans 0 et écart >= 0,02) : blur aux niveaux 1 à 4 ; bright aux niveaux 1 à 4 ; dark et contrast
+aux niveaux 3 et 4 ; noise : aucun.
+
+**Par groupe au niveau 4 (blur)** : bottle -0,661, can -0,694, bag -0,553, cigarette -0,048.
+
+**Verdicts.** R1 confirmée (blur -0,489 au niveau 4, puis bright -0,271, dark -0,078, contrast -0,077, noise -0,028).
+R2 confirmée (seule remontée : noise +0,008 au niveau 2, dans le bruit d'échantillonnage). R3 confirmée en valeur
+absolue (cigarette : de -0,019 à -0,055, +0,033 pour le bruit) mais due à un effet de plancher : le groupe part de 0,056,
+et le flou lui retire 86 % de son score. R4 confirmée (noise niveau 1 : -0,004 ; contrast niveau 1 : -0,008).
+
+**Conclusion.** Le pipeline est très sensible au flou (le niveau le plus léger coûte déjà 0,115) et à la surexposition,
+modérément à l'assombrissement et à la perte de contraste forts, et insensible au bruit aux niveaux testés.
+À facteur multiplicatif comparable, la surexposition (x3 : -0,147) coûte bien plus que l'assombrissement
+(x0,25 : -0,026). Explications possibles non testées : saturation des pixels, objets petits face au flou.
+
+**Limites.** Niveaux arbitraires et dégradations synthétiques (pas de flou de bougé ni de compression). Le bruit était
+peut-être trop doux. Le pipeline entier est mesuré : on ne sépare pas détecteur et SAM 2 (perspective : oracle sous flou).
+20 paires par groupe.
+
+
+
+
+
+## Phase 6 : analyse d'erreurs (pré-enregistrée avant exécution)
+
+**Question.** De quels types sont les erreurs de la configuration finale, groupe par groupe ?
+
+**Réglages.** Configuration finale gelée, lancée sur le test (160 paires) et sur le dev (80 paires). Cette exécution
+supplémentaire sur le test est descriptive : elle ne sert à modifier aucun réglage. Pas de sélection des « pires paires » :
+tous les objets de référence et tous les faux positifs sont classés par des règles fixées ici.
+
+**Objets de référence non appariés (IoU de masque < 0,5)** :
+A boîte juste (IoU de boîte >= 0,5) mais masque raté ; B boîte contenant >= 80 % de l'objet mais trop large ;
+C boîte juste seulement parmi les boîtes à 0,05 ; D jamais trouvé. Évaluées dans cet ordre.
+
+**Faux positifs** : F2 recouvre à >= 50 % (de la surface du masque) un objet du même groupe ; F1 recouvre à >= 50 %
+un objet annoté d'une autre catégorie TACO (nom relevé) ; F3 sinon (fond, objets non annotés).
+
+**Hypothèses.**
+- E1 : pour cigarette, au moins 25 % des objets non appariés sont de classe D (référence dev : 15 mégots sur 44 jamais atteints à 0,05).
+- E2 : la part d'objets appariés augmente avec la taille de l'objet (quartiles de la surface relative des boîtes de référence).
+- E3 : pour bag, au moins la moitié des faux positifs sont de classe F1.
+- E4 : pour cigarette, plus de la moitié des faux positifs sont de classe F3.
+- E5 : la classe A représente moins de 15 % des objets non appariés (SAM 2 découpe bien quand la boîte est juste).
+
+**Limites prévues.** Les seuils de classification (0,5 et 0,8) sont conventionnels. F3 peut contenir de vrais déchets non
+annotés : un échantillon de 20 faux positifs F3 (graine fixée) sera inspecté visuellement, par un seul observateur.
+La taille est confondue avec le groupe (les mégots sont les plus petits).
