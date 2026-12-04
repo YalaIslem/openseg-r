@@ -336,3 +336,39 @@ un objet annoté d'une autre catégorie TACO (nom relevé) ; F3 sinon (fond, obj
 **Limites prévues.** Les seuils de classification (0,5 et 0,8) sont conventionnels. F3 peut contenir de vrais déchets non
 annotés : un échantillon de 20 faux positifs F3 (graine fixée) sera inspecté visuellement, par un seul observateur.
 La taille est confondue avec le groupe (les mégots sont les plus petits).
+
+
+## Phase 6 : analyse d'erreurs, résultats (04/12/2026)
+
+Configuration finale gelée, test (160 paires) et dev (80 paires). Contrôle : l'extraction reproduit l'IoU union
+de chaque paire (écart maximal 0,000000 sur les deux sous-ensembles). Aucun réglage n'a été modifié.
+
+**Objets de référence, test (282)** : OK / A / B / C / D
+- bottle (62) : 53 / 0 / 1 / 7 / 1 ; can (60) : 52 / 0 / 1 / 4 / 3 ; bag (56) : 48 / 0 / 7 / 0 / 1 ;
+  cigarette (104) : 18 / 2 / 11 / 39 / 34. Total : 171 / 2 / 20 / 50 / 39 (111 non appariés).
+- Dev (147) : bottle 24 / 0 / 1 / 5 / 0 ; can 43 / 0 / 0 / 5 / 0 ; bag 22 / 0 / 2 / 1 / 0 ; cigarette 10 / 0 / 3 / 16 / 15.
+  Total : 99 / 0 / 6 / 27 / 15 (48 non appariés).
+
+**Faux positifs, test (145)** : F1 / F2 / F3
+- bottle (28) : 20 / 5 / 3 ; can (12) : 10 / 1 / 1 ; bag (33) : 26 / 5 / 2 ; cigarette (72) : 49 / 0 / 23.
+  Total : 105 / 11 / 29. Dev (72) : bottle 8 / 0 / 0 ; can 3 / 1 / 3 ; bag 15 / 1 / 2 ; cigarette 18 / 0 / 21 ; total 44 / 2 / 26.
+- Catégories confondues (F1, test) : bag : Plastic film 6, Clear plastic bottle 5, Drink can 4 (sur 26) ;
+  cigarette : Clear plastic bottle 8, Plastic straw 7, Unlabeled litter 5 (sur 49).
+
+**Taille (test, quartiles de la surface relative de la boîte de référence)** : surface médiane 0,016 % / 0,088 % /
+1,005 % / 6,994 % ; part d'objets appariés 0,07 / 0,54 / 0,90 / 0,92. Au sein du groupe cigarette : 0,08 (moitié
+la plus petite) contre 0,27 (moitié la plus grande), non testé statistiquement.
+
+**Verdicts.** E1 confirmée (D : 34 sur 86 mégots non appariés au test, 40 % ; dev 44 %). E2 confirmée, mais la taille est
+confondue avec le groupe. E3 confirmée (bag : 79 % de F1 au test, 83 % au dev). E4 non tranchée (cigarette F3 : 32 % au test,
+54 % au dev ; le sous-ensemble faisant foi n'avait pas été précisé). E5 confirmée (A : 2 sur 111 au test, 1,8 % ; 0 au dev).
+
+**Conclusion.** Sur le test, 72 % des faux positifs recouvrent un objet annoté dans une autre catégorie TACO (surtout bouteilles,
+films plastiques, pailles), et 20 % seulement du fond non annoté. Les objets non appariés viennent surtout de la détection
+(classes C et D : 89 sur 111) ; le découpage (A) est presque toujours correct quand une boîte est juste (2 cas sur 111).
+Les mégots concentrent 86 des 111 objets non appariés ; un tiers n'est jamais proposé par le détecteur, même à 0,05.
+
+**Limites.** Les seuils de classification (0,5 et 0,8) sont conventionnels. F1 compte les chevauchements de >= 50 % de la
+surface prédite avec un objet annoté d'une autre catégorie : ce sont parfois de vrais déchets correctement détectés.
+La classe B regroupe boîtes trop larges et boîtes englobant plusieurs objets. L'examen visuel (galerie d'exemples,
+échantillon de 20 faux positifs F3, un seul observateur) est consigné ci-dessous quand il est fait.
