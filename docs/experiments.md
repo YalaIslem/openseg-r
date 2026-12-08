@@ -372,3 +372,39 @@ Les mégots concentrent 86 des 111 objets non appariés ; un tiers n'est jamais 
 surface prédite avec un objet annoté d'une autre catégorie : ce sont parfois de vrais déchets correctement détectés.
 La classe B regroupe boîtes trop larges et boîtes englobant plusieurs objets. L'examen visuel (galerie d'exemples,
 échantillon de 20 faux positifs F3, un seul observateur) est consigné ci-dessous quand il est fait.
+
+
+
+
+## Phase 6 : compléments (08/12/2026)
+
+**Taille × groupe (test, part d'objets appariés ; IC de Wilson 95 %).** Tranches choisies après avoir vu les quartiles :
+exploratoire.
+
+| Surface relative de la boîte de référence | Mégots | Autres groupes |
+|---|---|---|
+| < 0,05 % | 10/89 = 0,11 [0,06 ; 0,19] | 0/3 |
+| 0,05 à 0,2 % | 8/15 = 0,53 [0,30 ; 0,75] | 8/13 = 0,62 [0,36 ; 0,82] |
+| 0,2 à 1 % | aucun objet | 49/56 = 0,88 [0,76 ; 0,94] |
+| >= 1 % | aucun objet | 96/106 = 0,91 [0,83 ; 0,95] |
+
+Chez les mégots, la part d'objets appariés passe de 0,11 à 0,53 avec la taille. Dans la seule tranche où les deux
+groupes coexistent (0,05 à 0,2 %), les intervalles se recouvrent (0,53 contre 0,62) : la taille semble expliquer
+l'essentiel de l'échec des mégots, mais cette tranche ne contient que 15 et 13 objets.
+
+**Galerie d'exemples** (`results/figures/fig_error_gallery.png`, tirage au hasard, graine 0, 2 exemples par type ;
+lecture sur capture, une seule personne, à confirmer). Ces exemples illustrent les types d'erreurs, ils ne les comptent pas.
+- A : masque légèrement plus grand que la référence sur un mégot (IoU de boîte 0,60, de masque 0,44) : le seuil de 0,5 est
+  très exigeant sur des objets de quelques dizaines de pixels.
+- B : un sac blanc dont le masque englobe le plastique voisin ; un mégot avec une boîte d'IoU 0,0012 (boîte
+  vraisemblablement très grande, non vérifié).
+- D : objets à faible contraste avec le fond (mégot brun sur terre sombre, fragment blanc sur sol clair, bouteille camouflée
+  dans la végétation, sac noir dans l'ombre).
+- F1 : un gobelet transparent pris pour un sac (score 0,73), une paille et une bouteille en verre prises pour un mégot.
+- F3 : un bloc de pierre blanc (score 0,50) : du fond ; une lanière de bois ou de carton dans du gravier : ambigu.
+
+**Échantillon de 20 faux positifs F3** (`results/errors/f3_sample.csv`, `results/figures/fig_f3_sample.png`) : généré
+(graine 1, sur 29 faux positifs F3 au test), **non étiqueté à ce jour**. L'hypothèse E4 reste non tranchée.
+
+**Limites.** Les exemples ne sont pas représentatifs au sens statistique. Les observations visuelles sont celles d'une
+seule personne. La classe B regroupe des boîtes trop larges et, probablement, des boîtes très grandes.
