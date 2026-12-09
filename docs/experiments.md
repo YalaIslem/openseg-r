@@ -408,3 +408,15 @@ lecture sur capture, une seule personne, à confirmer). Ces exemples illustrent 
 
 **Limites.** Les exemples ne sont pas représentatifs au sens statistique. Les observations visuelles sont celles d'une
 seule personne. La classe B regroupe des boîtes trop larges et, probablement, des boîtes très grandes.
+
+
+
+## Phase 6 : compléments, suite (09/12/2026)
+
+**Boîtes de très grande taille parmi les faux positifs (test).** Boîtes de plus de 30 % de l'image : bottle 0 sur 28
+(maximum 0,153), can 1 sur 12 (0,438), bag 3 sur 33 (0,988), cigarette 4 sur 72 (0,825) ; au total 8 sur 145 (5,5 %).
+Ce tableau compte des faux positifs : il ne dit pas si la boîte du mégot `000095` (classe B, IoU de boîte 0,0012) en fait
+partie. L'IoU union d'une paire contenant une telle boîte est probablement faible, non quantifié.
+
+**Échantillon F3 : non étiqueté.** Décision : cette inspection n'est pas faite ; elle est mentionnée comme limite. L'hypothèse
+E4 (faux positifs de mégot de classe F3) reste non tranchée : 32 % au test, 54 % au dev.
