@@ -420,3 +420,17 @@ partie. L'IoU union d'une paire contenant une telle boîte est probablement faib
 
 **Échantillon F3 : non étiqueté.** Décision : cette inspection n'est pas faite ; elle est mentionnée comme limite. L'hypothèse
 E4 (faux positifs de mégot de classe F3) reste non tranchée : 32 % au test, 54 % au dev.
+
+
+## Démo Gradio : essais manuels (09/12/2026)
+
+`app/gradio_app.py`, configuration gelée, image réduite à 2000 px de grand côté, 50 boîtes au plus envoyées à SAM 2.
+Essais : bouteille `plastic bottle` (score 0,95) ; canette `can` à 0,2 (0,42) ; texte vide (message d'aide, pas de calcul) ;
+grande photo 5000x3333 (réduite, message affiché) ; flacon de liquide vaisselle `plastic bottle` (0,83).
+
+**Texte sans rapport.** `elephant` sur une photo de bâtonnet (seuil 0,15) : 1 détection, score 0,29. `elephant` sur la photo
+de bouteille (seuil 0,30) : 1 détection, score 0,34 ; `an elephant` : score 0,79. Un score n'est pas une probabilité.
+Piste non vérifiée : le détecteur associe les boîtes à des mots du texte (mots relevés dans l'expérience B : `ground`, `soda`, `butt`).
+
+**Limite.** Toutes les paires de l'évaluation contiennent au moins un objet du groupe demandé : le comportement quand l'objet
+est absent n'a pas été mesuré. Une capture d'écran de chaque essai et une vidéo de secours existent hors dépôt.
