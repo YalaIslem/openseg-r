@@ -30,6 +30,15 @@ def test_mask_blend_value_and_untouched_outside():
     assert np.all(out[50:, 50:] == 100)
 
 
+def test_mask_outline_is_white():
+    img = gray(100)
+    m = np.zeros((1, 80, 100), dtype=bool)
+    m[0, 10:30, 10:30] = True
+    out = np.asarray(overlay_image(img, [], [], m, alpha=0.5)).astype(int)
+    assert tuple(out[10, 20]) == (255, 255, 255)
+    assert np.all(out[5, 5] == 100)
+
+
 def test_box_outline_uses_palette_color():
     img = Image.fromarray(np.zeros((100, 100, 3), dtype=np.uint8))
     out = np.asarray(overlay_image(img, [[10, 10, 50, 50]], [0.5], np.zeros((1, 100, 100), dtype=bool)))

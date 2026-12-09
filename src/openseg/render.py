@@ -15,14 +15,29 @@ def _font(size: int):
         return ImageFont.load_default()
 
 
+def _edge(mask: np.ndarray, thickness: int) -> np.ndarray:
+    """Contour d'un masque booléen (H, W), épaissi de `thickness` pixels."""
+    m = np.pad(mask, 1, constant_values=False)
+    inner = m[1:-1, 1:-1] & m[:-2, 1:-1] & m[2:, 1:-1] & m[1:-1, :-2] & m[1:-1, 2:]
+    edge = mask & ~inner
+    for _ in range(thickness - 1):
+        p = np.pad(edge, 1, constant_values=False)
+        edge = p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    return edge
+
+
 def overlay_image(image: Image.Image, boxes, scores, masks, alpha: float = 0.45) -> Image.Image:
-    """Image + masques colorés (transparence alpha) + boîtes numérotées avec leur score.
+    """Image + masques colorés (transparence alpha) avec contour blanc + boîtes numérotées avec leur score.
     boxes : (N,4) [x0,y0,x1,y1] ; scores : (N,) ; masks : (N,H,W) booléens."""
     base = np.asarray(image.convert("RGB"), dtype=np.float32)
     out = base.copy()
     for i, m in enumerate(masks):
         color = np.array(PALETTE[i % len(PALETTE)], dtype=np.float32)
         out[m] = (1.0 - alpha) * out[m] + alpha * color
+    thick = max(1, round(max(image.size) / 700))
+    for m in masks:
+        if m.any():
+            out[_edge(m, thick)] = 255.0
     img = Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
     draw = ImageDraw.Draw(img)
     width = max(2, round(max(img.size) / 400))

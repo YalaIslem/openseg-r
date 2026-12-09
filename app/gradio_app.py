@@ -74,6 +74,8 @@ def run(image, text, box_thr, text_thr):
             for i, (b, s) in enumerate(zip(boxes, scores), 1):
                 area = 100 * (b[2] - b[0]) * (b[3] - b[1]) / (W * H)
                 lines.append(f"| {i} | {s:.2f} | {b[0]:.0f}, {b[1]:.0f}, {b[2]:.0f}, {b[3]:.0f} | {area:.2f} |")
+                lines += ["", "*Un score n'est pas une probabilité : un texte sans rapport peut obtenir une détection si le seuil est bas, "
+                      "et l'évaluation a montré des faux positifs à score élevé (0,73 pour un gobelet pris pour un sac).*"]
         return out, "\n".join(lines)
     except Exception as e:  # noqa: BLE001
         return image, f"**Erreur** : `{type(e).__name__}: {e}`"
